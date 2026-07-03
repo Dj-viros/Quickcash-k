@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickCash</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="notify"></div>
+
+<div id="auth">
+
+  <div id="loginPage" class="box">
+    <h1>Login</h1>
+
+    <input id="li_email" placeholder="Enter Gmail">
+    <input id="li_pass" type="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <p>
+      Don't have an account?
+      <a href="#" onclick="showSignup()">Register</a>
+    </p>
+  </div>
+
+  <div id="signupPage" class="box hidden">
+    <h1>Create Account</h1>
+
+    <input id="su_name" placeholder="Username">
+    <input id="su_email" placeholder="Enter Gmail">
+    <input id="su_pass" type="password" placeholder="8-digit Password">
+    <input id="su_confirm" type="password" placeholder="Confirm Password">
+
+    <button onclick="signup()">Create Account</button>
+
+    <p>
+      Already have an account?
+      <a href="#" onclick="showLogin()">Login</a>
+    </p>
+  </div>
+
+</div>
+
+<div id="app" class="hidden">
+
+  <div class="topbar">
+    <h2>QuickCash</h2>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <h3>Welcome <span id="user"></span></h3>
+
+  <div class="card">
+    <h3>Balance</h3>
+    <h1>₦<span id="balance">0</span></h1>
+  </div>
+
+  <div class="card">
+    <button id="earnBtn" onclick="earn()">Claim ₦20,000</button>
+    <p id="timer"></p>
+  </div>
+
+  <div class="card">
+    <button onclick="openPlans()">Buy QuickCash Code</button>
+  </div>
+
+  <div class="card">
+    <h3>Withdraw</h3>
+
+    <input id="acctName" placeholder="Account Name">
+
+    <select id="bank">
+      <option value="">Select Bank</option>
+      <option>Opay</option>
+      <option>PalmPay</option>
+      <option>Moniepoint</option>
+      <option>GTBank</option>
+      <option>UBA</option>
+    </select>
+
+    <input id="acctNum" placeholder="10-digit Account Number">
+    <input id="amount" placeholder="Amount">
+    <input id="code" placeholder="QuickCash Code">
+
+    <button onclick="withdrawMoney()">Withdraw</button>
+  </div>
+
+</div>
+
+<div id="plans" class="hidden">
+
+  <div class="topbar">
+    <h2>Plans</h2>
+    <button onclick="back()">Back</button>
+  </div>
+
+  <div class="card">
+    <button onclick="buy('₦2,000 → ₦40,000')">₦2k → ₦40k</button>
+    <button onclick="buy('₦4,000 → ₦80,000')">₦4k → ₦80k</button>
+    <button onclick="buy('₦6,000 → ₦120,000')">₦6k → ₦120k</button>
+    <button onclick="buy('₦8,000 → ₦140,000')">₦8k → ₦140k</button>
+    <button onclick="buy('₦10,000 → ₦200,000')">₦10k → ₦200k</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
